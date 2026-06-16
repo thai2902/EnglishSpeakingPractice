@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../app/theme/app_colors.dart';
 import '../../app/theme/app_spacing.dart';
 import '../../app/theme/app_typography.dart';
@@ -287,12 +288,12 @@ class _StatCard extends StatelessWidget {
 class _AchievementsRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final achievements = [
-      ('🎯', 'First Chat', true),
-      ('🔥', '7-Day Streak', true),
-      ('📚', '50 Words', true),
-      ('🏆', 'Fluency Pro', false),
-      ('⭐', 'Perfect Score', false),
+    final achievements = <(IconData, String, bool)>[
+      (LucideIcons.target, 'First Chat', true),
+      (LucideIcons.flame, '7-Day Streak', true),
+      (LucideIcons.book, '50 Words', true),
+      (LucideIcons.trophy, 'Fluency Pro', false),
+      (LucideIcons.star, 'Perfect Score', false),
     ];
 
     return SizedBox(
@@ -302,7 +303,7 @@ class _AchievementsRow extends StatelessWidget {
         itemCount: achievements.length,
         separatorBuilder: (_, __) => const SizedBox(width: AppSpacing.md),
         itemBuilder: (context, index) {
-          final (emoji, label, unlocked) = achievements[index];
+          final (icon, label, unlocked) = achievements[index];
           return Container(
             width: 80,
             padding: const EdgeInsets.all(AppSpacing.sm),
@@ -320,12 +321,10 @@ class _AchievementsRow extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text(
-                  emoji,
-                  style: TextStyle(
-                    fontSize: 28,
-                    color: unlocked ? null : Colors.grey,
-                  ),
+                Icon(
+                  icon,
+                  size: 28,
+                  color: unlocked ? AppColors.xpGold : Colors.grey,
                 ),
                 const SizedBox(height: 4),
                 Text(

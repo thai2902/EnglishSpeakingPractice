@@ -83,8 +83,8 @@ class _MissionRow extends StatelessWidget {
                 : null,
           ),
           const SizedBox(width: AppSpacing.md),
-          // Emoji
-          Text(mission.iconEmoji, style: const TextStyle(fontSize: 20)),
+          // Icon
+          Icon(mission.icon, size: 20, color: AppColors.primary),
           const SizedBox(width: AppSpacing.sm),
           // Title
           Expanded(

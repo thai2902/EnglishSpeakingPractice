@@ -321,11 +321,11 @@ class _AccentSelector extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       mainAxisSize: MainAxisSize.min,
-      children: ['🇺🇸', '🇬🇧', '🇦🇺'].map((flag) {
+      children: ['US', 'UK', 'AU'].map((label) {
         final isSelected =
-            (flag == '🇺🇸' && selected == 'American') ||
-            (flag == '🇬🇧' && selected == 'British') ||
-            (flag == '🇦🇺' && selected == 'Australian');
+            (label == 'US' && selected == 'American') ||
+            (label == 'UK' && selected == 'British') ||
+            (label == 'AU' && selected == 'Australian');
         return Container(
           margin: const EdgeInsets.only(left: 6),
           width: 32,
@@ -340,7 +340,14 @@ class _AccentSelector extends StatelessWidget {
                 : null,
           ),
           child: Center(
-            child: Text(flag, style: const TextStyle(fontSize: 16)),
+            child: Text(
+              label,
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.bold,
+                color: isSelected ? AppColors.primary : AppColors.textPrimary,
+              ),
+            ),
           ),
         );
       }).toList(),

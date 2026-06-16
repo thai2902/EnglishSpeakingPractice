@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../app/theme/app_colors.dart';
 import '../../app/theme/app_spacing.dart';
 import '../../app/theme/app_typography.dart';
@@ -169,7 +170,7 @@ class _WordList extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text('📖', style: TextStyle(fontSize: 48)),
+            Icon(LucideIcons.bookOpen, size: 48, color: AppColors.primary),
             const SizedBox(height: AppSpacing.md),
             Text(
               'No words yet',

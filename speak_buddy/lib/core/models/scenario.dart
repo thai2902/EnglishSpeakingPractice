@@ -1,3 +1,6 @@
+import 'package:flutter/widgets.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+
 /// Difficulty level for roleplay scenarios.
 enum ScenarioDifficulty { beginner, intermediate, advanced }
 
@@ -6,7 +9,7 @@ class Scenario {
   final String id;
   final String name;
   final String description;
-  final String iconEmoji;
+  final IconData icon;
   final ScenarioDifficulty difficulty;
   final int estimatedMinutes;
   final String systemPrompt;
@@ -15,7 +18,7 @@ class Scenario {
     required this.id,
     required this.name,
     required this.description,
-    required this.iconEmoji,
+    required this.icon,
     this.difficulty = ScenarioDifficulty.beginner,
     this.estimatedMinutes = 3,
     this.systemPrompt = '',
@@ -27,7 +30,7 @@ class Scenario {
       id: 'restaurant',
       name: 'Restaurant',
       description: 'Order food, ask about the menu, and handle the bill.',
-      iconEmoji: '🍽️',
+      icon: LucideIcons.utensils,
       difficulty: ScenarioDifficulty.beginner,
       estimatedMinutes: 3,
       systemPrompt:
@@ -37,7 +40,7 @@ class Scenario {
       id: 'airport',
       name: 'Airport',
       description: 'Check in, go through security, and find your gate.',
-      iconEmoji: '✈️',
+      icon: LucideIcons.plane,
       difficulty: ScenarioDifficulty.intermediate,
       estimatedMinutes: 5,
     ),
@@ -45,7 +48,7 @@ class Scenario {
       id: 'hotel',
       name: 'Hotel',
       description: 'Check in, ask about amenities, and request services.',
-      iconEmoji: '🏨',
+      icon: LucideIcons.hotel,
       difficulty: ScenarioDifficulty.beginner,
       estimatedMinutes: 3,
     ),
@@ -53,7 +56,7 @@ class Scenario {
       id: 'shopping',
       name: 'Shopping',
       description: 'Browse items, ask for sizes, and negotiate prices.',
-      iconEmoji: '🛍️',
+      icon: LucideIcons.shoppingBag,
       difficulty: ScenarioDifficulty.beginner,
       estimatedMinutes: 3,
     ),
@@ -62,7 +65,7 @@ class Scenario {
       name: 'Job Interview',
       description:
           'Answer common interview questions and discuss your experience.',
-      iconEmoji: '💼',
+      icon: LucideIcons.briefcase,
       difficulty: ScenarioDifficulty.advanced,
       estimatedMinutes: 5,
     ),
@@ -70,7 +73,7 @@ class Scenario {
       id: 'daily_conversation',
       name: 'Daily Conversation',
       description: 'Casual chat about everyday topics with a friend.',
-      iconEmoji: '💬',
+      icon: LucideIcons.messageCircle,
       difficulty: ScenarioDifficulty.beginner,
       estimatedMinutes: 3,
     ),

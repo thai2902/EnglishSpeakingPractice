@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_spacing.dart';
 import '../../../app/theme/app_typography.dart';
@@ -56,7 +57,7 @@ class StreakCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: const Center(
-                  child: Text('🔥', style: TextStyle(fontSize: 24)),
+                  child: Icon(LucideIcons.flame, size: 24, color: AppColors.streakFire),
                 ),
               ),
               const SizedBox(width: AppSpacing.md),

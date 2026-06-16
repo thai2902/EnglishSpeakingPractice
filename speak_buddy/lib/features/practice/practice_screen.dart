@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../app/router/app_router.dart';
 import '../../app/theme/app_colors.dart';
 import '../../app/theme/app_spacing.dart';
@@ -54,7 +55,7 @@ class PracticeScreen extends StatelessWidget {
 
             // Practice options
             _PracticeOption(
-              emoji: '💬',
+              icon: LucideIcons.messageCircle,
               title: 'Free Talk',
               subtitle: 'Chat about anything with Bara',
               color: AppColors.accent,
@@ -62,7 +63,7 @@ class PracticeScreen extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.md),
             _PracticeOption(
-              emoji: '🎭',
+              icon: LucideIcons.drama,
               title: 'Scenario Roleplay',
               subtitle: 'Practice real-life situations',
               color: AppColors.coral,
@@ -70,7 +71,7 @@ class PracticeScreen extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.md),
             _PracticeOption(
-              emoji: '🔊',
+              icon: LucideIcons.volume2,
               title: 'Shadowing Practice',
               subtitle: 'Listen, repeat, and compare',
               color: AppColors.primary,
@@ -118,14 +119,14 @@ class PracticeScreen extends StatelessWidget {
 }
 
 class _PracticeOption extends StatelessWidget {
-  final String emoji;
+  final IconData icon;
   final String title;
   final String subtitle;
   final Color color;
   final VoidCallback onTap;
 
   const _PracticeOption({
-    required this.emoji,
+    required this.icon,
     required this.title,
     required this.subtitle,
     required this.color,
@@ -159,7 +160,7 @@ class _PracticeOption extends StatelessWidget {
                 borderRadius: BorderRadius.circular(14),
               ),
               child: Center(
-                child: Text(emoji, style: const TextStyle(fontSize: 26)),
+                child: Icon(icon, size: 26, color: color),
               ),
             ),
             const SizedBox(width: AppSpacing.lg),

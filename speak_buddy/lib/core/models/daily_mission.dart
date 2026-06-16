@@ -1,8 +1,11 @@
+import 'package:flutter/widgets.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+
 /// A daily mission / challenge for user engagement.
 class DailyMission {
   final String id;
   final String title;
-  final String iconEmoji;
+  final IconData icon;
   final int target;
   final int progress;
   final int xpReward;
@@ -10,7 +13,7 @@ class DailyMission {
   const DailyMission({
     required this.id,
     required this.title,
-    required this.iconEmoji,
+    required this.icon,
     required this.target,
     this.progress = 0,
     this.xpReward = 10,
@@ -24,7 +27,7 @@ class DailyMission {
     return DailyMission(
       id: id,
       title: title,
-      iconEmoji: iconEmoji,
+      icon: icon,
       target: target,
       progress: progress ?? this.progress,
       xpReward: xpReward,
@@ -37,21 +40,21 @@ class DailyMission {
       DailyMission(
         id: 'speak_3min',
         title: 'Speak for 3 minutes',
-        iconEmoji: '🎙️',
+        icon: LucideIcons.mic,
         target: 3,
         xpReward: 10,
       ),
       DailyMission(
         id: 'past_tense',
         title: 'Use 5 past tense verbs',
-        iconEmoji: '📝',
+        icon: LucideIcons.pencil,
         target: 5,
         xpReward: 15,
       ),
       DailyMission(
         id: 'new_words',
         title: 'Learn 3 new words',
-        iconEmoji: '📖',
+        icon: LucideIcons.bookOpen,
         target: 3,
         xpReward: 10,
       ),

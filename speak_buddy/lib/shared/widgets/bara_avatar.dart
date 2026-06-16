@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../app/theme/app_colors.dart';
 import '../../core/models/user_profile.dart';
 
@@ -69,9 +70,10 @@ class BaraAvatar extends StatelessWidget {
                 shape: BoxShape.circle,
                 border: Border.all(color: AppColors.surface, width: 2),
               ),
-              child: Text(
-                _evolutionEmoji,
-                style: TextStyle(fontSize: size * 0.2),
+              child: Icon(
+                _evolutionIcon,
+                size: size * 0.2,
+                color: AppColors.surface,
               ),
             ),
           ),
@@ -92,16 +94,16 @@ class BaraAvatar extends StatelessWidget {
     }
   }
 
-  String get _evolutionEmoji {
+  IconData get _evolutionIcon {
     switch (evolution) {
       case BaraEvolution.base:
-        return '🐻';
+        return LucideIcons.pawPrint;
       case BaraEvolution.scarf:
-        return '🧣';
+        return LucideIcons.shirt;
       case BaraEvolution.hat:
-        return '🎩';
+        return LucideIcons.graduationCap;
       case BaraEvolution.golden:
-        return '👑';
+        return LucideIcons.crown;
     }
   }
 }

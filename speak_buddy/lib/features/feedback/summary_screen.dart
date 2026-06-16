@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../app/theme/app_colors.dart';
 import '../../app/theme/app_spacing.dart';
 import '../../app/theme/app_typography.dart';
@@ -50,7 +51,8 @@ class SummaryScreen extends StatelessWidget {
 
             // Strengths
             _FeedbackSection(
-              title: '💪 Strengths',
+              icon: LucideIcons.bicepsFlexed,
+              title: 'Strengths',
               items: feedback.strengths,
               color: AppColors.success,
             ),
@@ -58,7 +60,8 @@ class SummaryScreen extends StatelessWidget {
 
             // Improvements
             _FeedbackSection(
-              title: '🎯 Areas to improve',
+              icon: LucideIcons.target,
+              title: 'Areas to improve',
               items: feedback.improvements,
               color: AppColors.coral,
             ),
@@ -313,11 +316,13 @@ class _BaraEvolutionSection extends StatelessWidget {
 }
 
 class _FeedbackSection extends StatelessWidget {
+  final IconData? icon;
   final String title;
   final List<String> items;
   final Color color;
 
   const _FeedbackSection({
+    this.icon,
     required this.title,
     required this.items,
     required this.color,
@@ -328,7 +333,15 @@ class _FeedbackSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(title, style: AppTypography.headlineSmall),
+        Row(
+          children: [
+            if (icon != null) ...[
+              Icon(icon, size: 24, color: color),
+              const SizedBox(width: AppSpacing.sm),
+            ],
+            Text(title, style: AppTypography.headlineSmall),
+          ],
+        ),
         const SizedBox(height: AppSpacing.md),
         ...items.map((item) => Padding(
               padding: const EdgeInsets.only(bottom: AppSpacing.sm),
@@ -364,7 +377,13 @@ class _CorrectionsSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('✏️ Grammar corrections', style: AppTypography.headlineSmall),
+        Row(
+          children: [
+            Icon(LucideIcons.pencil, size: 24, color: AppColors.primary),
+            const SizedBox(width: AppSpacing.sm),
+            Text('Grammar corrections', style: AppTypography.headlineSmall),
+          ],
+        ),
         const SizedBox(height: AppSpacing.md),
         ...corrections.map((c) => Container(
               margin: const EdgeInsets.only(bottom: AppSpacing.sm),
@@ -444,7 +463,7 @@ class _NextChallengeCard extends StatelessWidget {
       ),
       child: Row(
         children: [
-          const Text('🚀', style: TextStyle(fontSize: 28)),
+          Icon(LucideIcons.rocket, size: 28, color: AppColors.accentDark),
           const SizedBox(width: AppSpacing.md),
           Expanded(
             child: Column(

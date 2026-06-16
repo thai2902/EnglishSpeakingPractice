@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_spacing.dart';
 import '../../../app/theme/app_typography.dart';
@@ -59,7 +60,7 @@ class ScenarioCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Emoji icon
+            // Scenario icon
             Container(
               width: 52,
               height: 52,
@@ -67,11 +68,10 @@ class ScenarioCard extends StatelessWidget {
                 color: _difficultyColor.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(14),
               ),
-              child: Center(
-                child: Text(
-                  scenario.iconEmoji,
-                  style: const TextStyle(fontSize: 28),
-                ),
+              child: Icon(
+                scenario.icon,
+                size: 26,
+                color: _difficultyColor,
               ),
             ),
             const SizedBox(height: AppSpacing.md),
@@ -106,7 +106,7 @@ class ScenarioCard extends StatelessWidget {
                 ),
                 const SizedBox(width: 6),
                 Icon(
-                  Icons.schedule_rounded,
+                  LucideIcons.clock,
                   size: 12,
                   color: AppColors.textTertiary,
                 ),
